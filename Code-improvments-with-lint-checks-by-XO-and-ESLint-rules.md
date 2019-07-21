@@ -1,6 +1,23 @@
 ### Code improvments with lint checks 
 Since commit [ci(sca): static code analysis and linting](https://github.com/rondinif/phytojs/commit/70c36aafa8fa356d514d181722439e546abf763b) PhytoJS code was linted by XO, then commit [refactor(xo): cleaner tests](https://github.com/rondinif/phytojs/commit/bd54c60a7f6c002b633ffbb89f43d434287027ab) brings also styled tests.
 
+#### build task/goal
+the xo configuration can break builds if there are style errors in not ignored source files; to get the build broken when there are such kind of errors you should use one of this:
+```
+npm run clean:prepare:cover
+npm run clean:prepare:test:xo
+npm run test:xo
+
+```
+please note that style errors does't break your tests; that is: 
+```
+npm test
+```
+could complete successfully even if there are style errors still present.
+
+*Continuous integration Builds* (configured in `.travis.yml`) run `- npm run clean:prepare:cover`, therefore they break if there are unfulfilled rules that mark error 
+
+
 ![xo-logo](https://github.com/xojs/xo/blob/master/media/logo.svg)
 
 The pluggable linting utility for JavaScript is [ESLint](https://eslint.org)
@@ -35,6 +52,7 @@ xo settings section included in `./package.json`
       "script"
   ],
   "rules": {
+	"unicorn/filename-case": 1,
 	"no-use-extend-native/no-use-extend-native": 1,
 	"camelcase": 1,
 	"import/extensions": 1,
