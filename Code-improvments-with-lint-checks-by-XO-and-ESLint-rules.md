@@ -1,4 +1,4 @@
-# Code improvments with lint checks 
+### Code improvments with lint checks 
 Since commit [ci(sca): static code analysis and linting](https://github.com/rondinif/phytojs/commit/70c36aafa8fa356d514d181722439e546abf763b) PhytoJS code was linted by XO, then commit [refactor(xo): cleaner tests](https://github.com/rondinif/phytojs/commit/bd54c60a7f6c002b633ffbb89f43d434287027ab) brings also styled tests.
 
 ![xo-logo](https://github.com/xojs/xo/blob/master/media/logo.svg)
@@ -25,28 +25,28 @@ this was automatically installed when you clone phytojs and install dependencies
 
 
 xo settings section included in `./package.json` 
-``` json 
-  "xo": {
-		"ignores": [
-			"esm",
+``` js
+"xo": {
+  "ignores": [
+      "esm",
       "umd",
       "docs",
       "samples",
       "script"
-		],
-		"rules": {
-			"no-use-extend-native/no-use-extend-native": 1,
-			"camelcase": 1,
-			"import/extensions": 1,
-			"import/first": 1
-		}
-	}
+  ],
+  "rules": {
+	"no-use-extend-native/no-use-extend-native": 1,
+	"camelcase": 1,
+	"import/extensions": 1,
+	"import/first": 1
+        }
+}
 ```
 
 vscode workspace dettings located at `.vscode/settings.json`
-``` json
+``` js
 {
-	// The number of spaces a tab is equal to. This setting is overridden
+  // The number of spaces a tab is equal to. This setting is overridden
   // based on the file contents when `editor.detectIndentation` is true.
   "editor.tabSize": 2,
 
